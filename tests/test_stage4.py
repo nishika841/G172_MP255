@@ -20,3 +20,17 @@ def test_psi_computation_detects_drift():
     psi_high = compute_psi(expected, drifted)
 
     assert psi_high > 0.25, f"Expected high PSI, got {psi_high}"
+from pathlib import Path
+import pandas as pd
+
+def test_holdout_predictions_exist_and_are_valid():
+    """Verify that holdout predictions are generated correctly."""
+
+    predictions_path = Path("predictions/holdout_predictions.csv")
+
+    assert predictions_path.exists(), "Holdout predictions file is missing"
+
+    predictions = pd.read_csv(predictions_path)
+
+    assert not predictions.empty, "Holdout predictions are empty"
+    assert len(predictions.columns) > 0, "Prediction columns are missing"
