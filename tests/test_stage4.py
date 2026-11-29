@@ -34,3 +34,17 @@ def test_holdout_predictions_exist_and_are_valid():
 
     assert not predictions.empty, "Holdout predictions are empty"
     assert len(predictions.columns) > 0, "Prediction columns are missing"
+import yaml
+
+def test_findings_yaml_is_valid():
+    """Verify that findings YAML exists and contains valid data."""
+
+    findings_path = Path("findings.yaml")
+
+    assert findings_path.exists(), "Findings YAML file is missing"
+
+    with findings_path.open("r", encoding="utf-8") as file:
+        findings = yaml.safe_load(file)
+
+    assert isinstance(findings, dict), "Findings must be a YAML mapping"
+    assert findings, "Findings YAML must not be empty"
