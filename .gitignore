@@ -19,3 +19,4 @@ data/later.csv
 data/holdout_features.csv
 data/raw/train.csv
 data/raw/later.csv
+data/processed/
